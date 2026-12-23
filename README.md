@@ -1,4 +1,4 @@
-FPGA-Based CNN Accelerator
+# INT8 Systolic NPU — FPGA-Based CNN Accelerator
 
 **A Verilog-based CNN accelerator using a 4×4 Weight-Stationary Systolic Array Architecture, implemented and evaluated on the PYNQ-Z2 FPGA platform.**
 
@@ -238,4 +238,85 @@ The FPGA achieved approximately **7.90× lower measured latency** than the Pytho
 | Measurement | Latency |
 |---|---:|
 | FPGA Computation + Completion Polling | 113.43 µs |
-| FPGA End-to
+| FPGA End-to-End Execution | 24,575.61 µs |
+
+The end-to-end measurement includes host-side communication through AXI GPIO and output retrieval.
+
+The substantial difference between computation-plus-polling and end-to-end latency indicates that communication and data-transfer overhead are significant bottlenecks in the current implementation.
+
+**Performance Note:**
+
+The 113.43 µs measurement is not pure FPGA hardware computation time. It includes host-side GPIO operations and completion polling.
+
+The CPU reference uses Python, not an optimized native C/C++ implementation. Therefore, the 7.90× result represents the measured comparison between these two implementations and is not a general-purpose CPU-versus-FPGA performance claim.
+
+---
+
+## 9. Repository Structure
+
+```text
+INT8-Systolic-NPU/
+│
+├── rtl/
+│   ├── cnn_layer.v
+│   ├── patch_gen.v
+│   ├── relu_unit.v
+│   └── systolic_array_4x4.v
+│
+├── testbench/
+│   └── testbench.v
+│
+├── LICENSE
+└── README.md
+```
+
+---
+
+## 10. Tools and Technologies
+
+- Verilog HDL
+- SystemVerilog Testbench
+- Xilinx Vivado
+- PYNQ-Z2 FPGA
+- Zynq-7000 SoC
+- Systolic Array Architecture
+- INT8 Arithmetic
+- CNN Hardware Acceleration
+- AXI GPIO
+
+---
+
+## 11. Project Status
+
+| Development Stage | Status |
+|---|---|
+| RTL Design | Completed |
+| Systolic Array Integration | Completed |
+| Functional Simulation | Passed |
+| Testbench Verification | Passed |
+| PYNQ-Z2 Hardware Evaluation | Completed |
+| Performance Measurement | Completed |
+| AXI Data-Transfer Optimization | Future Work |
+| FPGA Resource Utilization Analysis | Future Work |
+
+---
+
+## 12. Future Improvements
+
+- Optimize AXI communication and data-transfer overhead.
+- Integrate AXI DMA for more efficient data movement.
+- Support larger systolic array configurations.
+- Extend the accelerator to multiple CNN layers.
+- Improve input and weight buffering.
+- Perform FPGA resource utilization and timing analysis.
+- Explore higher-throughput CNN inference architectures.
+
+---
+
+## 13. License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+**Project Focus:** FPGA Design | VLSI | RTL Development | Digital Hardware Architecture | CNN Acceleration
