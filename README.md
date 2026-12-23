@@ -53,28 +53,28 @@ The accelerator follows a hardware-based CNN computation pipeline.
        Input Feature Map
                |
                v
-        Input Patch Generator
+       Input Patch Generator
                |
                v
-       4×4 Systolic Array
-      +-------------------+
-      | PE  | PE  | PE  | PE
-      | PE  | PE  | PE  | PE
-      | PE  | PE  | PE  | PE
-      | PE  | PE  | PE  | PE
-      +-------------------+
+      4×4 Systolic Array
+     +-------------------+
+     | PE  | PE  | PE  | PE
+     | PE  | PE  | PE  | PE
+     | PE  | PE  | PE  | PE
+     | PE  | PE  | PE  | PE
+     +-------------------+
                |
                v
-       Multiply-Accumulate
+      Multiply-Accumulate
                |
                v
-         ReLU Activation
+        ReLU Activation
                |
                v
-          Output Buffer
+         Output Buffer
                |
                v
-         CNN Output Data
+        CNN Output Data
 ```
 
 ### Architecture Description
@@ -95,9 +95,10 @@ Each processing element performs signed INT8 multiplication and accumulates inte
 
 The ReLU unit applies the activation function:
 
+**ReLU(x) = max(0, x)**
 
-ReLU(x) = max(0, x)
-
+- If x is negative, the output is 0.
+- If x is positive or zero, the output is x.
 
 **5. Output Generation**
 
@@ -117,7 +118,7 @@ The RTL implementation is organized into the following modules:
 | `relu_unit.v` | Performs ReLU activation |
 | `testbench.v` | Simulation and functional verification |
 
-
+---
 
 ## 5. Convolution Computation
 
@@ -125,16 +126,18 @@ The accelerator performs convolution-related MAC operations.
 
 The mathematical operation is:
 
-Y₍f,p₎ = max(0, Σₜ₌₀ᴷ⁻¹ X₍p₊ₜ₎ × W₍ₜ,f₎)
+**Y₍f,p₎ = max(0, Σₜ₌₀ᴷ⁻¹ X₍p₊ₜ₎ × W₍ₜ,₍f₎₎)**
 
 Where:
 
-- \(X\): Input feature map
-- \(W\): Weight matrix
-- \(K\): Kernel size
-- \(f\): Filter index
-- \(p\): Output position
-- \(Y\): Output feature map
+- **X**: Input feature map
+- **W**: Weight matrix
+- **K**: Kernel size
+- **f**: Filter index
+- **p**: Output position
+- **Y**: Output feature map
+
+The operation multiplies input values by their corresponding weights, accumulates the products, and applies ReLU activation.
 
 The design uses signed INT8 operands and a 24-bit accumulator to support intermediate computation results.
 
@@ -222,19 +225,11 @@ The accelerator was evaluated by comparing its measured execution latency agains
 
 Using average latency:
 
-\[
-Speedup =
-\frac{T_{CPU}}{T_{FPGA}}
-\]
+**Speedup = CPU Average Latency ÷ FPGA Average Latency**
 
-\[
-Speedup =
-\frac{895.87}{113.43}
-\]
+**Speedup = 895.87 ÷ 113.43**
 
-\[
-\boxed{Speedup \approx 7.90\times}
-\]
+<text>**Speedup ≈ 7.90×**</text>
 
 The FPGA achieved approximately **7.90× lower measured latency** than the Python CPU implementation for the computation-plus-completion-polling measurement.
 
@@ -243,85 +238,4 @@ The FPGA achieved approximately **7.90× lower measured latency** than the Pytho
 | Measurement | Latency |
 |---|---:|
 | FPGA Computation + Completion Polling | 113.43 µs |
-| FPGA End-to-End Execution | 24,575.61 µs |
-
-The end-to-end measurement includes host-side communication through AXI GPIO and output retrieval.
-
-The substantial difference between computation-plus-polling and end-to-end latency indicates that communication and data-transfer overhead are significant bottlenecks in the current implementation.
-
-**Performance Note:**
-
-The 113.43 µs measurement is not pure FPGA hardware computation time. It includes host-side GPIO operations and completion polling.
-
-The CPU reference uses Python, not an optimized native C/C++ implementation. Therefore, the 7.90× result represents the measured comparison between these two implementations and is not a general-purpose CPU-versus-FPGA performance claim.
-
----
-
-## 9. Repository Structure
-
-```text
-INT8-Systolic-NPU/
-│
-├── rtl/
-│   ├── cnn_layer.v
-│   ├── patch_gen.v
-│   ├── relu_unit.v
-│   └── systolic_array_4x4.v
-│
-├── testbench/
-│   └── testbench.v
-│
-├── LICENSE
-└── README.md
-```
-
----
-
-## 10. Tools and Technologies
-
-- Verilog HDL
-- SystemVerilog Testbench
-- Xilinx Vivado
-- PYNQ-Z2 FPGA
-- Zynq-7000 SoC
-- Systolic Array Architecture
-- INT8 Arithmetic
-- CNN Hardware Acceleration
-- AXI GPIO
-
----
-
-## 11. Project Status
-
-| Development Stage | Status |
-|---|---|
-| RTL Design | Completed |
-| Systolic Array Integration | Completed |
-| Functional Simulation | Passed |
-| Testbench Verification | Passed |
-| PYNQ-Z2 Hardware Evaluation | Completed |
-| Performance Measurement | Completed |
-| AXI Data-Transfer Optimization | Future Work |
-| FPGA Resource Utilization Analysis | Future Work |
-
----
-
-## 12. Future Improvements
-
-- Optimize AXI communication and data-transfer overhead.
-- Integrate AXI DMA for more efficient data movement.
-- Support larger systolic array configurations.
-- Extend the accelerator to multiple CNN layers.
-- Improve input and weight buffering.
-- Perform FPGA resource utilization and timing analysis.
-- Explore higher-throughput CNN inference architectures.
-
----
-
-## 13. License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
----
-
-**Project Focus:** FPGA Design | VLSI | RTL Development | Digital Hardware Architecture | CNN Acceleration
+| FPGA End-to
