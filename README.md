@@ -1,4 +1,4 @@
-# INT8 Systolic NPU — FPGA-Based CNN Accelerator
+FPGA-Based CNN Accelerator
 
 **A Verilog-based CNN accelerator using a 4×4 Weight-Stationary Systolic Array Architecture, implemented and evaluated on the PYNQ-Z2 FPGA platform.**
 
