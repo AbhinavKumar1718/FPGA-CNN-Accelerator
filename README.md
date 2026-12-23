@@ -95,9 +95,9 @@ Each processing element performs signed INT8 multiplication and accumulates inte
 
 The ReLU unit applies the activation function:
 
-\[
+[
 ReLU(x)=\max(0,x)
-\]
+]
 
 **5. Output Generation**
 
