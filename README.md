@@ -95,9 +95,9 @@ Each processing element performs signed INT8 multiplication and accumulates inte
 
 The ReLU unit applies the activation function:
 
-[
-ReLU(x)=\max(0,x)
-]
+
+ReLU(x) = max(0, x)
+
 
 **5. Output Generation**
 
@@ -117,7 +117,7 @@ The RTL implementation is organized into the following modules:
 | `relu_unit.v` | Performs ReLU activation |
 | `testbench.v` | Simulation and functional verification |
 
----
+
 
 ## 5. Convolution Computation
 
@@ -125,12 +125,7 @@ The accelerator performs convolution-related MAC operations.
 
 The mathematical operation is:
 
-\[
-Y_{f,p} =
-ReLU\left(
-\sum_{t=0}^{K-1} X_{p+t}W_{t,f}
-\right)
-\]
+Y₍f,p₎ = max(0, Σₜ₌₀ᴷ⁻¹ X₍p₊ₜ₎ × W₍ₜ,f₎)
 
 Where:
 
